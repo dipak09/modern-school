@@ -1,0 +1,16 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h2>Students</h2>
+
+<form method="POST" action="/add-student">
+    <input name="name" class="form-control mb-2" placeholder="Student Name">
+    <button class="btn btn-primary">Add</button>
+</form>
+
+<table class="table mt-3">
+<tr><th>ID</th><th>Name</th></tr>
+{% for s in students %}
+<tr><td>{{ s[0] }}</td><td>{{ s[1] }}</td></tr>
+{% endfor %}
+</table>
+{% endblock %}
